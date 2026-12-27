@@ -2,7 +2,7 @@ import View from './View';
 
 // import icons from '../../img/icons.svg'; // Parcel 1
 import icons from 'url:../../img/icons.svg'; // Parcel 2
-import { Fraction } from 'fractional';
+import { formatQuantity } from '../helpers.js';
 
 class RecipeView extends View {
   _parentElement = document.querySelector('.recipe');
@@ -35,6 +35,18 @@ class RecipeView extends View {
       const btn = e.target.closest('.btn--bookmark');
       if (!btn) return;
       handler();
+    });
+  }
+
+  addHandlerAddToShoppingList(handler) {
+    this._parentElement.addEventListener('click', function (e) {
+      const btn = e.target.closest('.btn--shopping');
+      if (!btn) return;
+      handler();
+
+      const label = btn.querySelector('span');
+      label.textContent = 'Added to your list';
+      setTimeout(() => (label.textContent = 'Add to shopping list'), 2000);
     });
   }
 
@@ -105,6 +117,12 @@ class RecipeView extends View {
         <ul class="recipe__ingredient-list">
         ${this._data.ingredients.map(this._generateMarkupIngredient).join('')}
         </ul>
+        <button class="btn--small recipe__btn btn--shopping">
+          <svg class="search__icon">
+            <use href="${icons}#icon-plus-circle"></use>
+          </svg>
+          <span>Add to shopping list</span>
+        </button>
       </div>
 
       <div class="recipe__directions">
@@ -123,7 +141,7 @@ class RecipeView extends View {
         >
           <span>Directions</span>
           <svg class="search__icon">
-            <use href="src/img/icons.svg#icon-arrow-right"></use>
+            <use href="${icons}#icon-arrow-right"></use>
           </svg>
         </a>
       </div>
@@ -136,9 +154,7 @@ class RecipeView extends View {
         <svg class="recipe__icon">
           <use href="${icons}#icon-check"></use>
         </svg>
-        <div class="recipe__quantity">${
-          ing.quantity ? new Fraction(ing.quantity).toString() : ''
-        }</div>
+        <div class="recipe__quantity">${formatQuantity(ing.quantity)}</div>
         <div class="recipe__description">
           <span class="recipe__unit">${ing.unit}</span>
           ${ing.description}

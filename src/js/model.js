@@ -1,7 +1,7 @@
 import { async } from 'regenerator-runtime';
 import { API_URL, RES_PER_PAGE, KEY } from './config.js';
 // import { getJSON, sendJSON } from './helpers.js';
-import { AJAX } from './helpers.js';
+import { AJAX, parseQuantity } from './helpers.js';
 
 export const state = {
   recipe: {},
@@ -12,6 +12,7 @@ export const state = {
     resultsPerPage: RES_PER_PAGE,
   },
   bookmarks: [],
+  shoppingList: [],
 };
 
 const createRecipeObject = function (data) {
@@ -110,9 +111,53 @@ export const deleteBookmark = function (id) {
   persistBookmarks();
 };
 
+const persistShoppingList = function () {
+  localStorage.setItem('shoppingList', JSON.stringify(state.shoppingList));
+};
+
+export const addToShoppingList = function (ingredients) {
+  ingredients.forEach(({ quantity, unit, description }) => {
+    const key = `${unit ?? ''} ${description}`.trim().toLowerCase();
+    const same = state.shoppingList.find((item) => item.key === key);
+
+    // The same ingredient from two recipes becomes one line with both amounts
+    if (same) {
+      same.quantity = (same.quantity ?? 0) + (quantity ?? 0) || null;
+      same.checked = false;
+    } else
+      state.shoppingList.push({
+        key,
+        quantity,
+        unit,
+        description,
+        checked: false,
+      });
+  });
+
+  persistShoppingList();
+};
+
+export const checkShoppingItem = function (index, checked) {
+  state.shoppingList[index].checked = checked;
+  persistShoppingList();
+};
+
+export const deleteShoppingItem = function (index) {
+  state.shoppingList.splice(index, 1);
+  persistShoppingList();
+};
+
+export const clearShoppingList = function () {
+  state.shoppingList = [];
+  persistShoppingList();
+};
+
 const init = function () {
   const storage = localStorage.getItem('bookmarks');
   if (storage) state.bookmarks = JSON.parse(storage);
+
+  const list = localStorage.getItem('shoppingList');
+  if (list) state.shoppingList = JSON.parse(list);
 };
 init();
 
@@ -123,20 +168,13 @@ const clearBookmarks = function () {
 
 export const uploadRecipe = async function (newRecipe) {
   try {
-    const ingredients = Object.entries(newRecipe)
-      .filter((entry) => entry[0].startsWith('ingredient') && entry[1] !== '')
-      .map((ing) => {
-        // const ingArray = ing[1].replaceAll(' ', '').split(',');
-        const ingArray = ing[1].split(',').map((el) => el.trim());
-        if (ingArray.length !== 3)
-          throw new Error(
-            'Wrong ingredient format! Please use the correct format ;)'
-          );
-
-        const [quantity, unit, description] = ingArray;
-
-        return { quantity: quantity ? +quantity : null, unit, description };
-      });
+    const ingredients = newRecipe.ingredients
+      .map(({ quantity, unit, description }) => ({
+        quantity: quantity.trim() ? parseQuantity(quantity) : null,
+        unit: unit.trim(),
+        description: description.trim(),
+      }))
+      .filter((ing) => ing.description !== '');
 
     const recipe = {
       title: newRecipe.title,

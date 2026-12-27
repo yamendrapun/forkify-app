@@ -5,11 +5,11 @@ import searchView from './views/searchView.js';
 import resultsView from './views/resultsView.js';
 import paginationView from './views/paginationView.js';
 import bookmarksView from './views/bookmarksView.js';
-import AddRecipeView from './views/addRecipeView.js';
 
 import 'core-js/stable';
 import 'regenerator-runtime/runtime';
 import addRecipeView from './views/addRecipeView.js';
+import shoppingListView from './views/shoppingListView.js';
 
 if (module.hot) {
   module.hot.accept();
@@ -103,7 +103,6 @@ const controlAddRecipe = async function (newRecipe) {
 
     // Upload the new recipe data
     await model.uploadRecipe(newRecipe);
-    console.log(model.state.recipe);
 
     // Render recipe
     recipeView.render(model.state.recipe);
@@ -119,12 +118,38 @@ const controlAddRecipe = async function (newRecipe) {
 
     // Close form window
     setTimeout(function () {
-      addRecipeView.toggleWindow();
+      addRecipeView.closeWindow();
     }, MODAL_CLOSE_SEC * 1000);
   } catch (err) {
     console.error('🔥', err);
     addRecipeView.renderError(err.message);
   }
+};
+
+const showShoppingList = function () {
+  shoppingListView.render(model.state.shoppingList);
+  shoppingListView.renderCount(model.state.shoppingList);
+};
+
+const controlAddToShoppingList = function () {
+  model.addToShoppingList(model.state.recipe.ingredients);
+  showShoppingList();
+};
+
+const controlCheckShoppingItem = function (index, checked) {
+  // The list is not rendered again, so the checkbox keeps the keyboard focus
+  model.checkShoppingItem(index, checked);
+  shoppingListView.renderCount(model.state.shoppingList);
+};
+
+const controlDeleteShoppingItem = function (index) {
+  model.deleteShoppingItem(index);
+  showShoppingList();
+};
+
+const controlClearShoppingList = function () {
+  model.clearShoppingList();
+  showShoppingList();
 };
 
 const init = function () {
@@ -135,5 +160,10 @@ const init = function () {
   searchView.addHanderSearch(controlSearchResults);
   paginationView.addHandlerClick(controlPagination);
   addRecipeView.addHandlerUpload(controlAddRecipe);
+  recipeView.addHandlerAddToShoppingList(controlAddToShoppingList);
+  shoppingListView.addHandlerCheck(controlCheckShoppingItem);
+  shoppingListView.addHandlerDelete(controlDeleteShoppingItem);
+  shoppingListView.addHandlerClear(controlClearShoppingList);
+  showShoppingList();
 };
 init();
