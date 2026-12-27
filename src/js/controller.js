@@ -21,6 +21,7 @@ const controlRecipes = async function () {
 
     if (!id) return;
     recipeView.renderSpinner();
+    recipeView.scrollIntoViewOnPhones();
 
     // 1) Update results view to mark selected search result
     resultsView.update(model.getSearchResultPage());
@@ -41,11 +42,11 @@ const controlRecipes = async function () {
 
 const controlSearchResults = async function () {
   try {
-    resultsView.renderSpinner();
-
     // 1) Get search query
     const query = searchView.getQuery();
     if (!query) return;
+
+    resultsView.renderSpinner();
 
     // 2) Load search results
     await model.loadSearchResults(query);
@@ -57,7 +58,8 @@ const controlSearchResults = async function () {
     // 4) Render initial pagination buttons
     paginationView.render(model.state.search);
   } catch (err) {
-    console.log(err);
+    resultsView.renderError('Something went wrong. Please try again!');
+    console.error(err);
   }
 };
 
