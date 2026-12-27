@@ -1,7 +1,7 @@
 import { async } from 'regenerator-runtime';
 import { API_URL, RES_PER_PAGE, KEY } from './config.js';
 // import { getJSON, sendJSON } from './helpers.js';
-import { AJAX } from './helpers.js';
+import { AJAX, parseQuantity } from './helpers.js';
 
 export const state = {
   recipe: {},
@@ -123,20 +123,13 @@ const clearBookmarks = function () {
 
 export const uploadRecipe = async function (newRecipe) {
   try {
-    const ingredients = Object.entries(newRecipe)
-      .filter((entry) => entry[0].startsWith('ingredient') && entry[1] !== '')
-      .map((ing) => {
-        // const ingArray = ing[1].replaceAll(' ', '').split(',');
-        const ingArray = ing[1].split(',').map((el) => el.trim());
-        if (ingArray.length !== 3)
-          throw new Error(
-            'Wrong ingredient format! Please use the correct format ;)'
-          );
-
-        const [quantity, unit, description] = ingArray;
-
-        return { quantity: quantity ? +quantity : null, unit, description };
-      });
+    const ingredients = newRecipe.ingredients
+      .map(({ quantity, unit, description }) => ({
+        quantity: quantity.trim() ? parseQuantity(quantity) : null,
+        unit: unit.trim(),
+        description: description.trim(),
+      }))
+      .filter((ing) => ing.description !== '');
 
     const recipe = {
       title: newRecipe.title,

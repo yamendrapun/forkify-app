@@ -25,6 +25,17 @@ export const formatQuantity = function (quantity) {
   return String(+quantity.toFixed(2));
 };
 
+// Reads '2', '0.5', '1/2' and '1 1/2'
+export const parseQuantity = function (text) {
+  return text
+    .trim()
+    .split(/\s+/)
+    .reduce((sum, part) => {
+      const [top, bottom = 1] = part.split('/');
+      return sum + top / bottom;
+    }, 0);
+};
+
 export const AJAX = async function (url, uploadData = undefined) {
   try {
     const fetchPro = uploadData

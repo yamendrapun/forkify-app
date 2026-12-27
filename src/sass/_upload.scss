@@ -62,6 +62,7 @@
     display: grid;
     grid-template-columns: 1fr minmax(0, 2.8fr);
     align-items: center;
+    align-content: start;
     gap: 1.5rem;
 
     & label {
@@ -93,6 +94,45 @@
       justify-self: center;
       margin-top: 1rem;
     }
+  }
+
+  // Without this, display: grid would win over the hidden attribute
+  &[hidden] {
+    display: none;
+  }
+
+  &__ingredients {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  &__ingredient {
+    display: grid;
+    grid-template-columns: 7rem 8rem minmax(0, 1fr) 2.4rem;
+    align-items: center;
+    gap: 1rem;
+
+    input {
+      width: 100%;
+    }
+
+    .upload__remove-ingredient {
+      height: 2.4rem;
+      width: 2.4rem;
+      margin: 0;
+      grid-column: auto;
+
+      &:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+    }
+  }
+
+  & .upload__add-ingredient {
+    justify-self: start;
+    margin-top: 0;
   }
 
   &__heading {

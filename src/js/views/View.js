@@ -57,7 +57,7 @@ export default class View {
     this._parentElement.innerHTML = '';
   }
 
-  renderSpinner = function () {
+  renderSpinner() {
     const markup = `
         <div class="spinner">
           <svg>
@@ -67,7 +67,7 @@ export default class View {
       `;
     this._clear();
     this._parentElement.insertAdjacentHTML('afterbegin', markup);
-  };
+  }
 
   renderError(message = this._errorMessage) {
     const markup = `
