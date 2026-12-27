@@ -34,6 +34,11 @@ html {
   @media only screen and (max-width: $bp-medium) {
     font-size: 50%;
   }
+
+  // One column on phones leaves room for normal text again
+  @media only screen and (max-width: $bp-small) {
+    font-size: 62.5%;
+  }
 }
 
 body {
@@ -67,5 +72,15 @@ body {
     max-width: 100%;
     margin: 0;
     border-radius: 0;
+  }
+
+  @media only screen and (max-width: $bp-small) {
+    min-height: 100vh;
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'list'
+      'recipe';
   }
 }

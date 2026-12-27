@@ -4,6 +4,9 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: 100rem;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   background-color: white;
   border-radius: 9px;
 
@@ -11,6 +14,10 @@
   box-shadow: 0 4rem 6rem rgba(0, 0, 0, 0.25);
   z-index: 1000;
   transition: all 0.5s;
+
+  @media only screen and (max-width: $bp-small) {
+    padding: 5rem 2rem 3rem;
+  }
 
   .btn--close-modal {
     font-family: inherit;
@@ -47,9 +54,13 @@
   grid-template-columns: 1fr 1fr;
   gap: 4rem 6rem;
 
+  @media only screen and (max-width: $bp-small) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   &__column {
     display: grid;
-    grid-template-columns: 1fr 2.8fr;
+    grid-template-columns: 1fr minmax(0, 2.8fr);
     align-items: center;
     gap: 1.5rem;
 
