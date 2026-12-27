@@ -77,6 +77,8 @@ class AddRecipeView extends View {
       this._updateRows();
       this._btnAddIngredient.focus();
     });
+
+    this._ingredients.addEventListener('input', () => this._updateRows());
   }
 
   _addIngredientRow() {
@@ -84,9 +86,12 @@ class AddRecipeView extends View {
       'beforeend',
       `
         <div class="upload__ingredient" role="group">
-          <input name="quantity" type="text" placeholder="1/2" aria-label="Quantity" />
+          <input name="quantity" type="text" placeholder="1/2" aria-label="Quantity"
+            pattern="\\s*(\\d+(\\.\\d+)?|(\\d+\\s+)?\\d+/[1-9]\\d*)\\s*"
+            title="Use a number such as 2, 0.5 or 1 1/2" />
           <input name="unit" type="text" placeholder="cup" aria-label="Unit" />
-          <input name="description" type="text" placeholder="rice" aria-label="Ingredient" />
+          <input name="description" type="text" placeholder="rice" aria-label="Ingredient"
+            pattern=".*\\S.*" title="Write the name of the ingredient" />
           <button type="button" class="btn--tiny upload__remove-ingredient">
             <svg>
               <use href="${icons}#icon-minus-circle"></use>
@@ -98,12 +103,16 @@ class AddRecipeView extends View {
     this._updateRows();
   }
 
+  // The browser checks the fields itself. An empty row is fine, but not the first one
   _updateRows() {
     const rows = [...this._ingredients.children];
 
     rows.forEach((row, i) => {
+      const [quantity, unit, description] = row.querySelectorAll('input');
       const btnRemove = row.querySelector('.upload__remove-ingredient');
 
+      description.required =
+        i === 0 || quantity.value.trim() !== '' || unit.value.trim() !== '';
       row.setAttribute('aria-label', `Ingredient ${i + 1}`);
       btnRemove.setAttribute('aria-label', `Remove ingredient ${i + 1}`);
       btnRemove.disabled = rows.length === 1;
