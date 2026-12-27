@@ -12,6 +12,7 @@ export const state = {
     resultsPerPage: RES_PER_PAGE,
   },
   bookmarks: [],
+  shoppingList: [],
 };
 
 const createRecipeObject = function (data) {
@@ -110,9 +111,53 @@ export const deleteBookmark = function (id) {
   persistBookmarks();
 };
 
+const persistShoppingList = function () {
+  localStorage.setItem('shoppingList', JSON.stringify(state.shoppingList));
+};
+
+export const addToShoppingList = function (ingredients) {
+  ingredients.forEach(({ quantity, unit, description }) => {
+    const key = `${unit ?? ''} ${description}`.trim().toLowerCase();
+    const same = state.shoppingList.find((item) => item.key === key);
+
+    // The same ingredient from two recipes becomes one line with both amounts
+    if (same) {
+      same.quantity = (same.quantity ?? 0) + (quantity ?? 0) || null;
+      same.checked = false;
+    } else
+      state.shoppingList.push({
+        key,
+        quantity,
+        unit,
+        description,
+        checked: false,
+      });
+  });
+
+  persistShoppingList();
+};
+
+export const checkShoppingItem = function (index, checked) {
+  state.shoppingList[index].checked = checked;
+  persistShoppingList();
+};
+
+export const deleteShoppingItem = function (index) {
+  state.shoppingList.splice(index, 1);
+  persistShoppingList();
+};
+
+export const clearShoppingList = function () {
+  state.shoppingList = [];
+  persistShoppingList();
+};
+
 const init = function () {
   const storage = localStorage.getItem('bookmarks');
   if (storage) state.bookmarks = JSON.parse(storage);
+
+  const list = localStorage.getItem('shoppingList');
+  if (list) state.shoppingList = JSON.parse(list);
 };
 init();
 

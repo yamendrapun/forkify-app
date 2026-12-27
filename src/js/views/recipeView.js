@@ -38,6 +38,18 @@ class RecipeView extends View {
     });
   }
 
+  addHandlerAddToShoppingList(handler) {
+    this._parentElement.addEventListener('click', function (e) {
+      const btn = e.target.closest('.btn--shopping');
+      if (!btn) return;
+      handler();
+
+      const label = btn.querySelector('span');
+      label.textContent = 'Added to your list';
+      setTimeout(() => (label.textContent = 'Add to shopping list'), 2000);
+    });
+  }
+
   _generateMarkup() {
     return `
       <figure class="recipe__fig">
@@ -105,6 +117,12 @@ class RecipeView extends View {
         <ul class="recipe__ingredient-list">
         ${this._data.ingredients.map(this._generateMarkupIngredient).join('')}
         </ul>
+        <button class="btn--small recipe__btn btn--shopping">
+          <svg class="search__icon">
+            <use href="${icons}#icon-plus-circle"></use>
+          </svg>
+          <span>Add to shopping list</span>
+        </button>
       </div>
 
       <div class="recipe__directions">

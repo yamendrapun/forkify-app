@@ -1,0 +1,86 @@
+.shopping {
+  margin: auto;
+  width: 50rem;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  border: none;
+  border-radius: 9px;
+  color: inherit;
+  box-shadow: 0 4rem 6rem rgba(0, 0, 0, 0.25);
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+  }
+
+  &__window {
+    position: relative;
+    padding: 5rem 4rem 4rem;
+
+    @media only screen and (max-width: $bp-small) {
+      padding: 5rem 2rem 3rem;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 1.6rem;
+    font-family: inherit;
+    font-size: 3.5rem;
+    color: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  &__list {
+    list-style: none;
+    margin-bottom: 2.5rem;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid $color-grey-light-2;
+  }
+
+  &__label {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    padding: 1.2rem 0;
+    font-size: 1.6rem;
+    line-height: 1.4;
+    cursor: pointer;
+
+    span {
+      overflow-wrap: anywhere;
+    }
+
+    input {
+      flex: 0 0 auto;
+      height: 1.8rem;
+      width: 1.8rem;
+      margin-right: 1.2rem;
+      accent-color: $color-primary;
+    }
+
+    input:checked + span {
+      color: $color-grey-dark-2;
+      text-decoration: line-through;
+    }
+  }
+
+  & .shopping__delete {
+    flex: 0 0 auto;
+    height: 2.4rem;
+    width: 2.4rem;
+    margin-left: 1rem;
+  }
+
+  &__clear {
+    margin: 0 auto;
+  }
+}

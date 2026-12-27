@@ -9,6 +9,13 @@ const timeout = function (s) {
   });
 };
 
+// Recipes come from other people, so their text must not run as HTML
+export const escapeHTML = function (text) {
+  const el = document.createElement('div');
+  el.textContent = text;
+  return el.innerHTML.replaceAll('"', '&quot;');
+};
+
 // Shows 0.333 as '1/3' and 1.5 as '1 1/2'
 export const formatQuantity = function (quantity) {
   if (!quantity) return '';

@@ -45,6 +45,14 @@
               </button>
             </li>
             <li class="nav__item">
+              <button class="nav__btn nav__btn--shopping">
+                <svg class="nav__icon">
+                  <use href="src/img/icons.svg#icon-check"></use>
+                </svg>
+                <span>Shopping <span class="nav__count"></span></span>
+              </button>
+            </li>
+            <li class="nav__item">
               <button class="nav__btn nav__btn--bookmarks">
                 <svg class="nav__icon">
                   <use href="src/img/icons.svg#icon-bookmark"></use>
@@ -254,6 +262,14 @@
         -->
       </div>
     </div>
+
+    <dialog class="shopping" aria-labelledby="shopping-title">
+      <div class="shopping__window">
+        <button class="shopping__close" aria-label="Close">&times;</button>
+        <h2 class="heading--2" id="shopping-title">Shopping list</h2>
+        <div class="shopping__content"></div>
+      </div>
+    </dialog>
 
     <div class="overlay hidden"></div>
     <div class="add-recipe-window hidden">
