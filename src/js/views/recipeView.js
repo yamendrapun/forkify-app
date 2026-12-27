@@ -9,6 +9,12 @@ class RecipeView extends View {
   _errorMessage = 'We could not find that recipe. Please try another one!';
   _message = '';
 
+  // On phones the recipe is below the results, so a tap on a result would seem to do nothing
+  scrollIntoViewOnPhones() {
+    if (window.matchMedia('(max-width: 37.5em)').matches)
+      this._parentElement.scrollIntoView({ behavior: 'smooth' });
+  }
+
   addHandlerRender(handler) {
     ['hashchange', 'load'].forEach((ev) =>
       window.addEventListener(ev, handler)

@@ -1,5 +1,39 @@
-# forkify-app
-A simple application build using HTML, CSS and JavaScript to fetch data from API to search recipes and add recipes.
+# Forkify
 
-DEMO: 
-https://forkify-yamendra.netlify.app/
+A recipe app in plain JavaScript. Search for a recipe, change the number of servings, save your favorites and add your own.
+
+**Demo:** https://forkify-yamendra.netlify.app/
+
+![A pizza recipe next to the search results](docs/screenshot.jpg)
+
+I built this in 2021 while following Jonas Schmedtmann's JavaScript course. Later I came back to it to fix bugs and make it work on phones.
+
+## Features
+
+- Search recipes, with 10 results on each page
+- Change the servings, and the ingredient amounts change too
+- Bookmark recipes, which stay saved in the browser
+- Add your own recipe
+- Works on computers and phones
+
+## Built with
+
+- JavaScript, with separate files for the data (model), the pages (views) and the control (controller)
+- Sass for the styles
+- Parcel to build it
+- The [Forkify API](https://forkify-api.jonas.io/) for the recipes
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org/). I tested it with version 22.
+
+```bash
+npm install
+npm start
+```
+
+Then open http://localhost:1234.
+
+To build the website into the `dist` folder, run `npm run build`.
+
+If a style change doesn't show up, delete the `.parcel-cache` folder and start again.

@@ -5,10 +5,22 @@
   align-items: center;
   justify-content: space-between;
 
+  @media only screen and (max-width: $bp-small) {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 1.5rem 0.5rem;
+    padding: 1.5rem;
+  }
+
   &__logo {
     margin-left: 4rem;
     height: 4.6rem;
     display: block;
+
+    @media only screen and (max-width: $bp-small) {
+      margin-left: 0;
+      height: 3.6rem;
+    }
   }
 }
 
@@ -19,6 +31,12 @@
   align-items: center;
   padding-left: 3rem;
   transition: all 0.3s;
+
+  @media only screen and (max-width: $bp-small) {
+    order: 1;
+    width: 100%;
+    padding-left: 2rem;
+  }
 
   &:focus-within {
     transform: translateY(-2px);
@@ -48,17 +66,34 @@
         color: white;
       }
     }
+
+    @media only screen and (max-width: $bp-small) {
+      flex: 1;
+      min-width: 0;
+
+      &::placeholder {
+        color: $color-grey-light-3;
+      }
+    }
   }
 
   &__btn {
     font-weight: 600;
     font-family: inherit;
+
+    @media only screen and (max-width: $bp-small) {
+      padding: 1.2rem 2rem;
+    }
   }
 }
 
 .nav {
   align-self: stretch;
   margin-right: 2.5rem;
+
+  @media only screen and (max-width: $bp-small) {
+    margin-right: 0;
+  }
 
   &__list {
     list-style: none;
@@ -68,6 +103,11 @@
 
   &__item {
     position: relative;
+
+    // The bookmarks open across the whole header, not from this button
+    @media only screen and (max-width: $bp-small) {
+      position: static;
+    }
   }
 
   &__btn {
@@ -83,6 +123,11 @@
     padding: 0 1.5rem;
     transition: all 0.3s;
 
+    @media only screen and (max-width: $bp-small) {
+      font-size: 1.15rem;
+      padding: 0 0.5rem;
+    }
+
     display: flex;
     align-items: center;
 
@@ -92,6 +137,12 @@
       fill: $color-primary;
       margin-right: 0.7rem;
       transform: translateY(-1px);
+
+      @media only screen and (max-width: $bp-small) {
+        height: 2rem;
+        width: 2rem;
+        margin-right: 0.4rem;
+      }
     }
 
     &:focus {
@@ -118,6 +169,15 @@
   opacity: 0;
   transition: all 0.5s 0.2s;
 
+  @media only screen and (max-width: $bp-small) {
+    top: 5.5rem;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
   &__list {
     list-style: none;
   }
@@ -137,7 +197,8 @@
   }
 
   &:hover,
-  .nav__btn--bookmarks:hover + & {
+  .nav__btn--bookmarks:hover + &,
+  .nav__btn--bookmarks:focus + & {
     visibility: visible;
     opacity: 1;
   }
